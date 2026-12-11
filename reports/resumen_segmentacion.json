@@ -1,0 +1,120 @@
+{
+  "entidad": "Banco Caribe Digital (100% sintético)",
+  "total_clientes": 5000,
+  "total_monetario_cop": 29395330200.0,
+  "total_clv_12m_cop": 4789492781.0,
+  "optimal_k": 4,
+  "inercia_final": 1175.24,
+  "silhouette_final": 0.6419,
+  "evaluacion_k": [
+    {
+      "k": 2,
+      "inercia": 4743.15,
+      "silhouette_score": 0.5887
+    },
+    {
+      "k": 3,
+      "inercia": 2216.73,
+      "silhouette_score": 0.6013
+    },
+    {
+      "k": 4,
+      "inercia": 1175.24,
+      "silhouette_score": 0.6419
+    },
+    {
+      "k": 5,
+      "inercia": 874.21,
+      "silhouette_score": 0.619
+    },
+    {
+      "k": 6,
+      "inercia": 641.58,
+      "silhouette_score": 0.5861
+    },
+    {
+      "k": 7,
+      "inercia": 544.44,
+      "silhouette_score": 0.5746
+    },
+    {
+      "k": 8,
+      "inercia": 463.73,
+      "silhouette_score": 0.4914
+    }
+  ],
+  "segmentos": [
+    {
+      "segmento": "Clientes VIP",
+      "clientes": 705,
+      "pct_clientes": 14.1,
+      "recency_promedio_dias": 8.6,
+      "frecuencia_promedio": 42.9,
+      "monetario_promedio_cop": 28022465.0,
+      "monetario_total_cop": 19755837700.0,
+      "pct_monetario": 67.21,
+      "clv_promedio_cop": 4748012.0,
+      "clv_total_cop": 3347348743.0,
+      "pct_clv": 69.89,
+      "productos_promedio": 4.5,
+      "antiguedad_promedio_meses": 59.0,
+      "objetivo": "Retención y crecimiento de saldo",
+      "accion": "Banca preferencial, asesor dedicado, tasas preferenciales en CDT y cashback premium.",
+      "canal_sugerido": "Asesor dedicado + App Móvil"
+    },
+    {
+      "segmento": "Activos Digitales",
+      "clientes": 1625,
+      "pct_clientes": 32.5,
+      "recency_promedio_dias": 14.2,
+      "frecuencia_promedio": 23.0,
+      "monetario_promedio_cop": 4108640.0,
+      "monetario_total_cop": 6676540600.0,
+      "pct_monetario": 22.71,
+      "clv_promedio_cop": 679541.0,
+      "clv_total_cop": 1104253671.0,
+      "pct_clv": 23.06,
+      "productos_promedio": 3.0,
+      "antiguedad_promedio_meses": 27.4,
+      "objetivo": "Cross-selling y profundización de productos",
+      "accion": "Ofertas preaprobadas en App (tarjeta de crédito, fondos de inversión, seguros digitales).",
+      "canal_sugerido": "Notificaciones Push App + Email"
+    },
+    {
+      "segmento": "Potenciales",
+      "clientes": 1485,
+      "pct_clientes": 29.7,
+      "recency_promedio_dias": 72.1,
+      "frecuencia_promedio": 9.0,
+      "monetario_promedio_cop": 1793056.0,
+      "monetario_total_cop": 2662688400.0,
+      "pct_monetario": 9.06,
+      "clv_promedio_cop": 217639.0,
+      "clv_total_cop": 323193533.0,
+      "pct_clv": 6.75,
+      "productos_promedio": 2.0,
+      "antiguedad_promedio_meses": 22.5,
+      "objetivo": "Incrementar frecuencia y hábito transaccional",
+      "accion": "Campañas de activación de pagos recurrentes (servicios, PSE) y bonos por uso mensual.",
+      "canal_sugerido": "Email + WhatsApp Banking"
+    },
+    {
+      "segmento": "En Riesgo / Inactivos",
+      "clientes": 1185,
+      "pct_clientes": 23.7,
+      "recency_promedio_dias": 242.5,
+      "frecuencia_promedio": 3.0,
+      "monetario_promedio_cop": 253387.0,
+      "monetario_total_cop": 300263500.0,
+      "pct_monetario": 1.02,
+      "clv_promedio_cop": 12402.0,
+      "clv_total_cop": 14696833.0,
+      "pct_clv": 0.31,
+      "productos_promedio": 1.5,
+      "antiguedad_promedio_meses": 18.3,
+      "objetivo": "Reactivación y prevención de fuga (churn)",
+      "accion": "Campaña de win-back sin cuota de manejo por 3 meses y encuesta rápida de satisfacción.",
+      "canal_sugerido": "SMS + WhatsApp + Llamada automatizada"
+    }
+  ]
+}
