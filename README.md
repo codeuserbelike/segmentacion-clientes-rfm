@@ -53,7 +53,7 @@ flowchart LR
 - **Lenguaje:** Python 3.14
 - **Datos y SQL:** `pandas`, `numpy`, `sqlite3` / PostgreSQL (`CTEs`, `NTILE(5)`)
 - **Machine Learning:** `scikit-learn` (`StandardScaler`, `KMeans`, `silhouette_score`)
-- **Visualización:** `matplotlib`, `seaborn`
+- **Visualización y Dashboard:** `matplotlib`, `seaborn`, `streamlit`
 - **Reportería Automatizada:** `openpyxl` (formato condicional, autofiltros y 3 hojas ejecutivas)
 - **Calidad y CI:** `pytest` + GitHub Actions (`.github/workflows/ci.yml`)
 
@@ -78,6 +78,21 @@ python main.py
 # 4. Ejecutar pruebas unitarias
 python -m pytest -v
 ```
+
+---
+
+## Dashboard interactivo (Streamlit)
+
+El repositorio incluye una aplicación interactiva en **`app/dashboard.py`** que ejecuta el pipeline determinista (`SEED = 42`) en memoria con caché (`@st.cache_data`), por lo que puede lanzarse inmediatamente tras clonar el proyecto:
+
+```bash
+streamlit run app/dashboard.py
+```
+
+Características principales del explorador:
+- **Filtros dinámicos** por segmento K-Means y ciudad en la barra lateral.
+- **5 KPIs ejecutivos** (clientes seleccionados, volumen total, CLV promedio 12m, Recency promedio y ROI estimado).
+- **3 pestañas interactivas:** Perfil de Segmentos y Pareto, Mapa RFM Interactivo (Recency vs. Monetary/Frequency e histogramas) y **Simulador de ROI de Campaña** junto con la tabla del Top 50 clientes filtrable por segmento.
 
 ---
 
@@ -124,6 +139,8 @@ El volumen transaccional total analizado asciende a **\$29,395 millones COP** (`
 ```text
 segmentacion-clientes-rfm/
 ├── .github/workflows/ci.yml          # Pipeline CI con pytest en Python 3.14
+├── app/
+│   └── dashboard.py                  # Dashboard interactivo Streamlit (RFM + Simulador ROI)
 ├── docs/img/                         # 4 gráficos PNG de alta resolución
 ├── notebooks/
 │   └── 01_segmentacion_rfm_kmeans.ipynb  # Notebook ejecutado paso a paso (EDA -> K-Means)
@@ -139,7 +156,7 @@ segmentacion-clientes-rfm/
 │   ├── charts.py                     # Generación de los 4 gráficos PNG
 │   └── report.py                     # Reporte Excel automatizado (openpyxl)
 ├── tests/
-│   └── test_segmentacion.py          # 5 pruebas unitarias con pytest
+│   └── test_segmentacion.py          # 7 pruebas unitarias con pytest
 ├── main.py                           # Orquestador único del pipeline
 ├── requirements.txt                  # Dependencias fijadas multiplataforma
 ├── GUIA_APRENDIZAJE.md               # Guía de estudio y preparación para entrevistas

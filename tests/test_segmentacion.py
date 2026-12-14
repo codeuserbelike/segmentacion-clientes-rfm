@@ -13,6 +13,11 @@ from src.config import SQL_DIR
 from src.generate_data import generar_datos_sinteticos
 from src.report import generar_reporte_excel
 from src.rfm import calcular_rfm
+from app.dashboard import (
+    build_segment_summary,
+    filter_rfm_data,
+    simulate_campaign_roi,
+)
 
 
 @pytest.fixture(scope="module")
@@ -108,3 +113,50 @@ def test_generacion_reporte_excel(datos_muestra, tmp_path: Path):
     ]
     assert wb["Resumen por Segmento"].max_row >= 8
     assert wb["Detalle de Clientes Top"].max_row >= 100
+
+
+def test_dashboard_filtro_y_resumen_pareto(datos_muestra):
+    """Verifica el filtrado por segmento/ciudad y el acumulado Pareto del dashboard."""
+    _, _, _, df_clusters, _, _ = datos_muestra
+    ciudades = ["Bogotá", "Medellín"]
+    segmentos = ["Clientes VIP", "Activos Digitales"]
+
+    filtrado = filter_rfm_data(df_clusters, segmentos=segmentos, ciudades=ciudades)
+    assert not filtrado.empty
+    assert set(filtrado["segmento_kmeans"].unique()).issubset(set(segmentos))
+    assert set(filtrado["city"].unique()).issubset(set(ciudades))
+
+    resumen = build_segment_summary(filtrado)
+    assert list(resumen["Segmento"]) == segmentos
+    assert resumen["% Clientes"].sum() == pytest.approx(100.0, abs=0.1)
+    assert resumen["% Valor Acumulado"].iloc[-1] == pytest.approx(100.0, abs=0.1)
+
+
+def test_dashboard_simulador_roi_campana(datos_muestra):
+    """Verifica los cálculos del simulador de ROI de campaña para un segmento y el total."""
+    _, _, _, df_clusters, _, _ = datos_muestra
+
+    sim_vip = simulate_campaign_roi(
+        df_clusters,
+        target_segment="Clientes VIP",
+        cost_per_customer_cop=20_000,
+        expected_lift_pct=10.0,
+    )
+    n_vip = int((df_clusters["segmento_kmeans"] == "Clientes VIP").sum())
+    assert sim_vip["clientes_objetivo"] == n_vip
+    assert sim_vip["costo_total_cop"] == pytest.approx(n_vip * 20_000.0)
+    assert sim_vip["ingreso_incremental_cop"] == pytest.approx(
+        sim_vip["clv_base_cop"] * 0.10, abs=0.05
+    )
+    assert sim_vip["beneficio_neto_cop"] == pytest.approx(
+        sim_vip["ingreso_incremental_cop"] - sim_vip["costo_total_cop"], abs=0.05
+    )
+    assert sim_vip["roi_pct"] > 0
+
+    sim_todos = simulate_campaign_roi(
+        df_clusters,
+        target_segment="Todos los seleccionados",
+        cost_per_customer_cop=10_000,
+        expected_lift_pct=5.0,
+    )
+    assert sim_todos["clientes_objetivo"] == len(df_clusters)
